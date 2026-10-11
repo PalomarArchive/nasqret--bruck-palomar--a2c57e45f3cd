@@ -1,0 +1,142 @@
+{
+  "job.sbatch": {
+    "sha256": "519681dfb2574db49a96a00713766a117d48b14e0c6654e8d2074565f87ab0f8",
+    "bytes": 501
+  },
+  "project/.gitignore": {
+    "sha256": "e6d4d5af1b35f2f75b45e3fab4e3b947155cfb6f907a83829ec51b29abd9afb7",
+    "bytes": 27
+  },
+  "project/AxiomAudit.lean": {
+    "sha256": "a0cf6c0b100fb6f9cefdbdab9ba07dbcaa939ab758223af1712fc2df1d234852",
+    "bytes": 1251
+  },
+  "project/Bruck/Calculus.lean": {
+    "sha256": "7288113ad96d87066123a0ca57afa3e98adb668387a7b2a784bf3debbaed8dd5",
+    "bytes": 3542
+  },
+  "project/Bruck/Center.lean": {
+    "sha256": "15d7d52f1a4896b54725d84618b3fae4b05ed7ff8a04e87c195f97f0aa679adc",
+    "bytes": 6532
+  },
+  "project/Bruck/Contract.lean": {
+    "sha256": "9abfa2df90a3744d3ed128a8b99c04daa4cead9cbc6a56f2308c22296cbdccd7",
+    "bytes": 1785
+  },
+  "project/Bruck/Displacement.lean": {
+    "sha256": "3001af321f21ea5ba0103297bc9159425f2043a3c35b2887c800b76cf713fc56",
+    "bytes": 8548
+  },
+  "project/Bruck/Endomorphism.lean": {
+    "sha256": "3ce963561cf2bc1aae893a6a9d578c696752ec6d899307a45819744b86bcf7b5",
+    "bytes": 2104
+  },
+  "project/Bruck/Equational.lean": {
+    "sha256": "351ebe8b3a1ae702b67537c82c95f009a232ae1b34f10317c539c0b2d17bfe7b",
+    "bytes": 1625
+  },
+  "project/Bruck/Generic.lean": {
+    "sha256": "76f5cc973e20e8c28716e0d6228f67fcb5afa9b768b26f97ee80e0f8c7c0c2a9",
+    "bytes": 4273
+  },
+  "project/Bruck/Loop.lean": {
+    "sha256": "044212b5e3178c98e40774debc0d76015445be4b0a3c404d2fca376b845c6fc1",
+    "bytes": 4756
+  },
+  "project/Bruck/Main.lean": {
+    "sha256": "af5ddbaef5f6e12aee0f1b31f5e7144238db4445e87656c4afc1c4efe639d35b",
+    "bytes": 3311
+  },
+  "project/Bruck/Model8.lean": {
+    "sha256": "3721097712f1c59513daa7a0c6b5242b33b62a12138b896f141b3b36824adae9",
+    "bytes": 8196
+  },
+  "project/Bruck/Perm.lean": {
+    "sha256": "f4856bf72b56c9ffe5f1958af1d8109c29d3bec1cddcc0f6224eed667ce5ff46",
+    "bytes": 3797
+  },
+  "project/Bruck/Structure.lean": {
+    "sha256": "2195c147f1f3563f4654822b5465f58140757a30ec8c38aaa32f733c6e592111",
+    "bytes": 3057
+  },
+  "project/Bruck.lean": {
+    "sha256": "3faacdb7c2e160967b8edcdd5523aabd569eecdeb1d50135162348dd215003ec",
+    "bytes": 146
+  },
+  "project/Challenge.lean": {
+    "sha256": "232822a2e9aa076f291d24a12c87d3ee608bd7347f2e5963dcbe9883ce82ff9e",
+    "bytes": 7567
+  },
+  "project/LICENSE": {
+    "sha256": "1d3b6b18eecfc4f6e885221d696b21b612370264bf9839bee4bdcd07cffbbc26",
+    "bytes": 1092
+  },
+  "project/README.md": {
+    "sha256": "dc790624c47d1937fb8670c4e5112ae1cd17435c1d09000ba68b5cb0a2fa7ce9",
+    "bytes": 10561
+  },
+  "project/Solution.lean": {
+    "sha256": "2aeb3f619066005317d9559f4004627f9c5eca3fc5fe0f657aa5fafd50c72665",
+    "bytes": 393
+  },
+  "project/WorkbookAudit.lean": {
+    "sha256": "c6cc049953b5beed30e9e016131f2aede24b5f5970c531715bbbb099c8f82c9a",
+    "bytes": 4359
+  },
+  "project/comparator.json": {
+    "sha256": "c43538411a3fbda2fbfab9cd31aa6462c55cc688f9db9c49cf273f8de54a4103",
+    "bytes": 573
+  },
+  "project/formalization.yaml": {
+    "sha256": "f4748f4c67e31788726bf8906d85cefc31e11a21dc2ae156673cdd65152d2928",
+    "bytes": 8871
+  },
+  "project/lake-manifest.json": {
+    "sha256": "d5c7f3c57e8128da5831ffd6adba69e2c9925b8cc7c72e121a700cfd2b47159d",
+    "bytes": 111
+  },
+  "project/lakefile.toml": {
+    "sha256": "b24af5861ac17dc5431d29fd458a91a338acd3ef09144b8447c7d360a6a59a92",
+    "bytes": 310
+  },
+  "project/lean-toolchain": {
+    "sha256": "bc84812c94489d1e3e191baa1dc10d5eb684382d7fe9d2a5ab085e72c1c67e47",
+    "bytes": 29
+  },
+  "project/paper/bruck-annotated.pdf": {
+    "sha256": "3249206613008993ea0ecff2d5ada4a6c8cd88f7c8efaaf9bfca819ae7dd3d30",
+    "bytes": 254676
+  },
+  "project/paper/bruck-annotated.tex": {
+    "sha256": "ababc0549c985de91260df2f6e5f36ea5e7a16e1375ff0b34aa6cad6ed60d219",
+    "bytes": 43
+  },
+  "project/paper/bruck.pdf": {
+    "sha256": "a1e38c695fc9b6e996b92da65459620ab19604575d1578c4043f5f00d00ce4f0",
+    "bytes": 206296
+  },
+  "project/paper/bruck.tex": {
+    "sha256": "3388e313a91f30e0edc2226050ad9c49d05c81fd49a5acdbba7dca5ac1c8548f",
+    "bytes": 17215
+  },
+  "project/scripts/verify_comparator.py": {
+    "sha256": "c7da741582d66514ab83c6739e7b531cb82703b1564ab9bd4f78d86ba5219464",
+    "bytes": 1992
+  },
+  "vendor/bubblewrap-0.12.0.tar.xz": {
+    "sha256": "9760d007363e3abba7c747489910f9f82d9fca53ba3bd3282e396fa3c97a3314",
+    "bytes": 126452
+  },
+  "vendor/libcap-2.44.tar.xz": {
+    "sha256": "92188359cd5be86e8e5bd3f6483ac6ce582264f912398937ef763def2205c8e1",
+    "bytes": 125568
+  },
+  "vendor/sources.json": {
+    "sha256": "37f047dff0b2dbc43173ada965b837b41623581b03e9faac145cd5af8f2a14db",
+    "bytes": 481
+  },
+  "wmi_verify.py": {
+    "sha256": "7b86f2665db95634e313b4c36026e43a66eadfa763ef9be327de78c43b4de539",
+    "bytes": 6635
+  }
+}

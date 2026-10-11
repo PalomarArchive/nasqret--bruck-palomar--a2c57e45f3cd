@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "job_id": "284692",
+  "hostname": "c5n1.cluster.wmi.amu.edu.pl",
+  "input_sha256": "a2e1f33b625b1a14e8b61e469871dc3ed95b02a61a6cf181b4632d75b6ec3555",
+  "started_utc": "2026-10-11T01:19:34.689181+00:00",
+  "lean_local": false,
+  "tool_sha256": {
+    "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+    "leanexport": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954",
+    "leanchecker": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29",
+    "nanoda_bin": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+    "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef"
+  },
+  "sandbox_sources": {
+    "bubblewrap-0.12.0.tar.xz": {
+      "url": "https://github.com/containers/bubblewrap/releases/download/v0.12.0/bubblewrap-0.12.0.tar.xz",
+      "sha256": "9760d007363e3abba7c747489910f9f82d9fca53ba3bd3282e396fa3c97a3314",
+      "bytes": 126452
+    },
+    "libcap-2.44.tar.xz": {
+      "url": "https://www.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.44.tar.xz",
+      "sha256": "92188359cd5be86e8e5bd3f6483ac6ce582264f912398937ef763def2205c8e1",
+      "bytes": 125568
+    }
+  },
+  "bwrap_sha256": "1805219ac95a2c7e925cc5d6159c0d3a7a2f3635d649e05070bcfba02ac18e50",
+  "bwrap_version": "bubblewrap 0.12.0",
+  "compared_theorems": [
+    "Bruck.Loop.bruck_aim_class_at_most_two",
+    "Bruck.Loop.bruck_central_left_inner_class_at_most_two",
+    "Bruck.Loop.project_eq_one_iff",
+    "Bruck.Loop.project_surjective",
+    "Bruck.Loop.lip",
+    "Bruck.Loop.lip'",
+    "Bruck.Loop.centerRel_refl",
+    "Bruck.Loop.centerRel_symm",
+    "Bruck.Loop.centerRel_trans",
+    "Bruck.Loop.centerRel_mul",
+    "Bruck.Loop.centerRel_inv"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "/home/bnaskrecki/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/nanoda_bin"
+    ],
+    "con-ron": [
+      "/home/bnaskrecki/.elan/toolchains/leanprover--lean4---v4.35.0-rc3/bin/con-ron",
+      "--jobs=2"
+    ]
+  },
+  "published_helper": "passed",
+  "negative_axiom_regression": "rejected as expected",
+  "finished_utc": "2026-10-11T01:20:01.480636+00:00",
+  "commands": 11,
+  "cpu_seconds": 16.225765,
+  "maxrss_kib": 494908
+}

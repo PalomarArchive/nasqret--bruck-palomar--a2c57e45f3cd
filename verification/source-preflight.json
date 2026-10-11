@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "checked_utc": "2026-10-11T01:19:26.463551+00:00",
+  "verifier_revision": "d4e41c1d5b0d114c4859e6e5831dc6d3ad1d0d44",
+  "scope": "Official non-executing validators plus explicit repository checks; not Palomar intake or editorial review",
+  "source_requirements": {
+    "schema_version": 1,
+    "module_required": true,
+    "maximum_lines": 10000,
+    "files_checked": 17
+  },
+  "metadata": "passed",
+  "license": {
+    "licenses": [
+      {
+        "spdx_id": "MIT"
+      }
+    ],
+    "matched_files": [
+      {
+        "matched_license": "MIT"
+      }
+    ]
+  },
+  "result_origin": "source-based",
+  "repository_role": "substantive-development",
+  "toolchain": "v4.35.0-rc3",
+  "external_lean_dependencies": 0,
+  "comparator_config": {
+    "challenge_module": "Challenge",
+    "solution_module": "Solution",
+    "theorem_names": [
+      "Bruck.Loop.bruck_aim_class_at_most_two",
+      "Bruck.Loop.bruck_central_left_inner_class_at_most_two",
+      "Bruck.Loop.project_eq_one_iff",
+      "Bruck.Loop.project_surjective",
+      "Bruck.Loop.lip",
+      "Bruck.Loop.lip'",
+      "Bruck.Loop.centerRel_refl",
+      "Bruck.Loop.centerRel_symm",
+      "Bruck.Loop.centerRel_trans",
+      "Bruck.Loop.centerRel_mul",
+      "Bruck.Loop.centerRel_inv"
+    ],
+    "definition_names": [],
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "challenge": {
+    "lines": 165,
+    "bytes": 7567,
+    "imports": [
+      "Std"
+    ],
+    "within_preferred_surface": true
+  },
+  "project_bytes": 567038,
+  "files": 30,
+  "unsubmitted": true,
+  "lean_invoked_locally": false,
+  "file_hashes": {
+    ".gitignore": "e6d4d5af1b35f2f75b45e3fab4e3b947155cfb6f907a83829ec51b29abd9afb7",
+    "AxiomAudit.lean": "a0cf6c0b100fb6f9cefdbdab9ba07dbcaa939ab758223af1712fc2df1d234852",
+    "Bruck/Calculus.lean": "7288113ad96d87066123a0ca57afa3e98adb668387a7b2a784bf3debbaed8dd5",
+    "Bruck/Center.lean": "15d7d52f1a4896b54725d84618b3fae4b05ed7ff8a04e87c195f97f0aa679adc",
+    "Bruck/Contract.lean": "9abfa2df90a3744d3ed128a8b99c04daa4cead9cbc6a56f2308c22296cbdccd7",
+    "Bruck/Displacement.lean": "3001af321f21ea5ba0103297bc9159425f2043a3c35b2887c800b76cf713fc56",
+    "Bruck/Endomorphism.lean": "3ce963561cf2bc1aae893a6a9d578c696752ec6d899307a45819744b86bcf7b5",
+    "Bruck/Equational.lean": "351ebe8b3a1ae702b67537c82c95f009a232ae1b34f10317c539c0b2d17bfe7b",
+    "Bruck/Generic.lean": "76f5cc973e20e8c28716e0d6228f67fcb5afa9b768b26f97ee80e0f8c7c0c2a9",
+    "Bruck/Loop.lean": "044212b5e3178c98e40774debc0d76015445be4b0a3c404d2fca376b845c6fc1",
+    "Bruck/Main.lean": "af5ddbaef5f6e12aee0f1b31f5e7144238db4445e87656c4afc1c4efe639d35b",
+    "Bruck/Model8.lean": "3721097712f1c59513daa7a0c6b5242b33b62a12138b896f141b3b36824adae9",
+    "Bruck/Perm.lean": "f4856bf72b56c9ffe5f1958af1d8109c29d3bec1cddcc0f6224eed667ce5ff46",
+    "Bruck/Structure.lean": "2195c147f1f3563f4654822b5465f58140757a30ec8c38aaa32f733c6e592111",
+    "Bruck.lean": "3faacdb7c2e160967b8edcdd5523aabd569eecdeb1d50135162348dd215003ec",
+    "Challenge.lean": "232822a2e9aa076f291d24a12c87d3ee608bd7347f2e5963dcbe9883ce82ff9e",
+    "LICENSE": "1d3b6b18eecfc4f6e885221d696b21b612370264bf9839bee4bdcd07cffbbc26",
+    "README.md": "dc790624c47d1937fb8670c4e5112ae1cd17435c1d09000ba68b5cb0a2fa7ce9",
+    "Solution.lean": "2aeb3f619066005317d9559f4004627f9c5eca3fc5fe0f657aa5fafd50c72665",
+    "WorkbookAudit.lean": "c6cc049953b5beed30e9e016131f2aede24b5f5970c531715bbbb099c8f82c9a",
+    "comparator.json": "c43538411a3fbda2fbfab9cd31aa6462c55cc688f9db9c49cf273f8de54a4103",
+    "formalization.yaml": "f4748f4c67e31788726bf8906d85cefc31e11a21dc2ae156673cdd65152d2928",
+    "lake-manifest.json": "d5c7f3c57e8128da5831ffd6adba69e2c9925b8cc7c72e121a700cfd2b47159d",
+    "lakefile.toml": "b24af5861ac17dc5431d29fd458a91a338acd3ef09144b8447c7d360a6a59a92",
+    "lean-toolchain": "bc84812c94489d1e3e191baa1dc10d5eb684382d7fe9d2a5ab085e72c1c67e47",
+    "paper/bruck-annotated.pdf": "3249206613008993ea0ecff2d5ada4a6c8cd88f7c8efaaf9bfca819ae7dd3d30",
+    "paper/bruck-annotated.tex": "ababc0549c985de91260df2f6e5f36ea5e7a16e1375ff0b34aa6cad6ed60d219",
+    "paper/bruck.pdf": "a1e38c695fc9b6e996b92da65459620ab19604575d1578c4043f5f00d00ce4f0",
+    "paper/bruck.tex": "3388e313a91f30e0edc2226050ad9c49d05c81fd49a5acdbba7dca5ac1c8548f",
+    "scripts/verify_comparator.py": "c7da741582d66514ab83c6739e7b531cb82703b1564ab9bd4f78d86ba5219464"
+  }
+}

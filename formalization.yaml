@@ -1,0 +1,178 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Bruck loops with abelian inner mapping groups: a short proof"
+  description: >-
+    A Lean formalization of the Phillips--Stanovsky theorem that an arbitrary
+    left Bruck loop with abelian full inner mapping group has an abelian group
+    quotient by its full center, hence central nilpotency class at most two.
+    The development follows a short displacement proof and also establishes
+    the sufficient hypothesis that every defining left inner mapping is
+    central in the full inner group. The quotient is constructed explicitly,
+    and its projection is surjective with kernel exactly the full center.
+    No finiteness or unique divisibility is assumed.
+  authors: ["Bartosz Naskręcki"]
+  license: "MIT"
+  responsible_maintainers: ["Bartosz Naskręcki"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20N05"]
+
+sources:
+  - title: "Bruck loops with abelian inner mapping groups"
+    authors: ["J. D. Phillips", "David Stanovský"]
+    id: "doi:10.1080/00927872.2011.579587"
+    type: paper
+    location: "https://doi.org/10.1080/00927872.2011.579587"
+    relationship: independently-proves
+    note: >-
+      Communications in Algebra 40 (2012), no. 7, 2449–2454, Theorem 1.
+      Problem 5 asks for a human-friendly proof. This formalization proves
+      the existing theorem by a displacement argument; it does not replay
+      the historical Waldmeister certificate. No new-theorem priority is
+      claimed for Theorem 1.
+  - title: "Bruck loops with abelian inner mapping groups: a short proof"
+    authors: ["Bartosz Naskręcki"]
+    type: paper
+    location: "paper/bruck.tex"
+    relationship: formalizes
+    note: >-
+      The matching manuscript is included in this repository. Its final
+      remark gives the central-left-inner hypothesis. No claim of priority
+      for that sufficient hypothesis is made. The manuscript and formal
+      development disclose substantive GPT-Astra contributions.
+  - title: "Inner mappings of Bruck loops"
+    authors: ["A. Kreuzer"]
+    id: "doi:10.1017/S0305004197001771"
+    type: paper
+    location: "https://doi.org/10.1017/S0305004197001771"
+    relationship: adapts
+    note: >-
+      Mathematical Proceedings of the Cambridge Philosophical Society 123
+      (1998), 53–57. The structural part proves left-inner automorphicity
+      internally; it is not assumed or imported as an axiom.
+  - title: "When is the commutant of a Bol loop a subloop?"
+    authors: ["Michael K. Kinyon", "J. D. Phillips", "Petr Vojtěchovský"]
+    id: "doi:10.1090/S0002-9947-07-04391-7"
+    type: paper
+    location: "https://doi.org/10.1090/S0002-9947-07-04391-7"
+    relationship: adapts
+    note: >-
+      Transactions of the American Mathematical Society 360 (2008), no. 5,
+      2393–2408. The proof uses a slight one-sided strengthening of the
+      translation-product argument of Lemma 3.2, proved explicitly here.
+
+related_formalizations:
+  - id: "https://github.com/nasqret/bruck/tree/d3c3bde0c062f49a3560eb1e7e5595af79417cb3/labyrinth/formal/bruck-audited"
+    relationship: builds-on
+    note: >-
+      Earlier private development by the same author, checked on Lean 4.28.0.
+      This standalone repository contains the entire substantive proof,
+      ported to the supported toolchain and module system. No private
+      dependency or access to the historical repository is required.
+
+status:
+  scope: >-
+    Comparator records four principal declarations: the original full-AIM theorem,
+    its central-left-inner variant, the exact kernel of the quotient
+    projection, and its surjectivity. Seven explicit auxiliary declarations
+    additionally check LIP and the equivalence/congruence laws used in the
+    concrete quotient definitions. The full center and all abelian group
+    laws are explicit. Supporting code also proves the generic cocycle and
+    Bol-center lemmas and the full AIM property of an eight-element model.
+    NilpotencyClassAtMostTwo uses the center-quotient characterization;
+    a separate upper-central-series library is not developed. The original
+    nested-associator target is proved under full AIM; the bridge from the
+    historical finite generator-commutation equations to AIM is not claimed.
+    Deliberate Challenge proof holes are excluded from the counts below;
+    the Solution and every imported mathematical proof have no holes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-Astra", "Codex", "GPT Pro"]
+      framework: "Human-directed iterative research with persistent project records"
+      tool_setup: >-
+        AI-assisted mathematical exploration, Lean proof construction,
+        proof-search inspection, source audits and separately executed finite
+        checks. Lean builds and kernel checks for this release run on WMI
+        SLURM compute nodes. Models are credited for substantive contributions,
+        not listed as human authors. Exact model versions were not recorded
+        consistently across the historical campaign.
+      cost:
+        wall_time: "Historical campaign duration not reliably reconstructed"
+        spend_usd: "Not tracked per release"
+        hardware: "WMI UAM CPU cluster for formal verification; macOS for source preparation"
+      prompting_notes: >-
+        Repeated human steering requested shorter proofs, explicit quantified
+        assumptions, exact alignment with Lean, independent criticism and
+        removal of hidden stronger hypotheses. The submission port preserves
+        the audited theorem contract rather than changing its mathematical scope.
+  spend_usd: "Not tracked per release"
+  notes: >-
+    Bartosz Naskręcki directed the project and takes responsibility for the
+    submitted work. Inspection of the original machine proof motivated the
+    displacement approach. The cocycle argument was reconstructed from
+    automated proof-search output. GPT-Astra generated substantial mathematics,
+    Lean code and exposition; subsequent agent work audited and revised it.
+
+fidelity:
+  divergences: >-
+    This is a new proof of the cited theorem, not a line-by-line formalization
+    of the original machine derivation. Loop inverse and right-division
+    operations are chosen explicitly. The full multiplication group is an
+    inductive closure of both translations and their inverses; the full
+    inner group is its identity stabilizer. AbelianGroupLaws lists the usual
+    laws directly instead of relying on Mathlib. No restriction to finite,
+    commutative, associative or uniquely 2-divisible loops is imposed.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["GPT Pro (supplied source audit)", "Independent Codex audit agents"]
+  notes: >-
+    The earlier Lean 4.28.0 development received a detailed source and semantic
+    audit and an independent finite-model check. The supplied GPT Pro reviewer
+    explicitly did not rerun Lean. WMI job 284681 subsequently compiled the
+    revised source, audited 302 declarations and replayed 12 modules.
+    This supported-toolchain port has separate verification receipts under
+    verification/. Human peer review and Palomar editorial review are not
+    claimed. Review statements apply only to the scope and snapshots named
+    in those receipts.
+
+alignment:
+  namespace: "Bruck"
+  statements:
+    - source: "Phillips--Stanovsky (2012), Theorem 1; included paper, Theorem 1"
+      lean: "Bruck.Loop.bruck_aim_class_at_most_two"
+      module: "Bruck.Main"
+      status: proved
+      note: "Arbitrary left Bruck loop; abelian full inner group; abelian quotient by the full center."
+    - source: "Included paper, final remark"
+      lean: "Bruck.Loop.bruck_central_left_inner_class_at_most_two"
+      module: "Bruck.Main"
+      status: proved
+      note: "Each defining left inner map lies in the center of the full inner group."
+    - source: "Included paper, full-center quotient construction"
+      lean: "Bruck.Loop.project_eq_one_iff"
+      module: "Bruck.Center"
+      status: proved
+      note: "The projection kernel is exactly the four-field full center."
+    - source: "Included paper, full-center quotient construction"
+      lean: "Bruck.Loop.project_surjective"
+      module: "Bruck.Center"
+      status: proved
+      note: "Every quotient class has a representative in the original loop."
+
+acknowledgements: >-
+  The original theorem and human-friendly-proof problem are due to Phillips
+  and Stanovský. Structural arguments draw on Kreuzer and on Kinyon,
+  Phillips and Vojtěchovský. Lean and its bundled standard library supply
+  the formal foundation. Verification uses WMI UAM computing resources.

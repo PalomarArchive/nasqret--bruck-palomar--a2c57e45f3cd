@@ -1,0 +1,230 @@
+--- baseline/AxiomAudit.lean
++++ ported/AxiomAudit.lean
+@@ -1,4 +1,8 @@
+-import Lean
++module
++
++public meta import Lean
++
++public meta section
+ 
+ /-! Build-time inspection only: this module supplies no mathematical axiom or
+ proof rule. The command rejects additional transitive axioms in every compiled
+@@ -8,7 +12,7 @@
+ elab "#audit_bruck_axioms" : command => do
+   let env ← getEnv
+   let allowed : Array Name := #[`propext, `Quot.sound]
+-  let mut checked := 0
++  let mut checked : Nat := 0
+   for (name, ci) in env.constants.toList do
+     let moduleName := (← findModuleOf? name).getD .anonymous
+     if moduleName == `Bruck || moduleName.toString.startsWith "Bruck." ||
+--- baseline/Bruck/Calculus.lean
++++ ported/Bruck/Calculus.lean
+@@ -1,4 +1,8 @@
+-import Bruck.Displacement
++module
++
++public import Bruck.Displacement
++
++@[expose] public section
+ 
+ set_option linter.unusedSimpArgs false
+ namespace Bruck.Loop
+--- baseline/Bruck/Center.lean
++++ ported/Bruck/Center.lean
+@@ -1,4 +1,8 @@
+-import Bruck.Endomorphism
++module
++
++public import Bruck.Endomorphism
++
++@[expose] public section
+ 
+ set_option linter.unusedSimpArgs false
+ namespace Bruck.Loop
+--- baseline/Bruck/Contract.lean
++++ ported/Bruck/Contract.lean
+@@ -1,4 +1,8 @@
+-import Bruck.Main
++module
++
++public import Bruck.Main
++
++@[expose] public section
+ 
+ namespace Bruck.Loop
+ universe u
+--- baseline/Bruck/Displacement.lean
++++ ported/Bruck/Displacement.lean
+@@ -1,5 +1,9 @@
+-import Bruck.Structure
+-import Bruck.Generic
++module
++
++public import Bruck.Structure
++public import Bruck.Generic
++
++@[expose] public section
+ 
+ set_option linter.unusedSimpArgs false
+ namespace Bruck
+--- baseline/Bruck/Endomorphism.lean
++++ ported/Bruck/Endomorphism.lean
+@@ -1,4 +1,8 @@
+-import Bruck.Calculus
++module
++
++public import Bruck.Calculus
++
++@[expose] public section
+ 
+ set_option linter.unusedSimpArgs false
+ namespace Bruck.Loop
+--- baseline/Bruck/Equational.lean
++++ ported/Bruck/Equational.lean
+@@ -1,4 +1,8 @@
+-import Bruck.Main
++module
++
++public import Bruck.Main
++
++@[expose] public section
+ 
+ namespace Bruck.Loop
+ universe u
+--- baseline/Bruck/Generic.lean
++++ ported/Bruck/Generic.lean
+@@ -1,4 +1,8 @@
+-import Std
++module
++
++public import Std
++
++@[expose] public section
+ 
+ namespace Bruck
+ universe u
+--- baseline/Bruck/Loop.lean
++++ ported/Bruck/Loop.lean
+@@ -1,4 +1,8 @@
+-import Bruck.Perm
++module
++
++public import Bruck.Perm
++
++@[expose] public section
+ 
+ namespace Bruck
+ universe u
+--- baseline/Bruck/Main.lean
++++ ported/Bruck/Main.lean
+@@ -1,4 +1,8 @@
+-import Bruck.Center
++module
++
++public import Bruck.Center
++
++@[expose] public section
+ 
+ set_option linter.unusedSimpArgs false
+ namespace Bruck.Loop
+--- baseline/Bruck/Model8.lean
++++ ported/Bruck/Model8.lean
+@@ -1,4 +1,8 @@
+-import Bruck.Main
++module
++
++public import Bruck.Main
++
++@[expose] public section
+ 
+ /-! Kernel-reduced semantic guard: the Bruck axiom class admits a genuinely
+ nonassociative and noncommutative loop. No native_decide or external oracle. -/
+@@ -210,7 +214,10 @@
+   obtain ⟨a, ha⟩ := mlt_fiber_translation hp.1
+   have hf : p (0 : Fin 8) = 0 := hp.2
+   have hz : (0 : Fin 4) = add4 a 0 := by
+-    simpa only [hf] using ha 0
++    change fiber (0 : Fin 8) = add4 a (fiber (0 : Fin 8))
++    have h := ha 0
++    rw [hf] at h
++    exact h
+   have ha0 : a = 0 := (add4_zero_right a).symm.trans hz.symm
+   intro x
+   exact (ha x).trans ((congrArg (fun b => add4 b (fiber x)) ha0).trans (add4_zero_left _))
+--- baseline/Bruck/Perm.lean
++++ ported/Bruck/Perm.lean
+@@ -1,4 +1,8 @@
+-import Std
++module
++
++public import Std
++
++@[expose] public section
+ 
+ /-! Small, explicit permutation foundation. Composition is right to left. -/
+ set_option linter.unusedSimpArgs false
+@@ -43,6 +47,7 @@
+  theorem symm {p q : Perm Q} (h : Commute p q) : Commute q p := Eq.symm h
+  theorem inv_right {p q : Perm Q} (h : Commute p q) : Commute p q⁻¹ := by
+   apply ext; intro x
++  change p (q.invFun x) = q.invFun (p x)
+   have he := congrArg (fun s : Perm Q => q.invFun (s (q.invFun x))) h
+   change q.invFun (p (q (q.invFun x))) = q.invFun (q (p (q.invFun x))) at he
+   simpa only [q.left_inv, q.right_inv] using he.symm
+--- baseline/Bruck/Structure.lean
++++ ported/Bruck/Structure.lean
+@@ -1,4 +1,8 @@
+-import Bruck.Loop
++module
++
++public import Bruck.Loop
++
++@[expose] public section
+ 
+ set_option linter.unusedSimpArgs false
+ 
+--- baseline/Bruck.lean
++++ ported/Bruck.lean
+@@ -1,4 +1,8 @@
+-import Bruck.Main
+-import Bruck.Contract
+-import Bruck.Model8
+-import Bruck.Equational
++module
++
++public import Bruck.Main
++public import Bruck.Contract
++public import Bruck.Model8
++public import Bruck.Equational
++
++@[expose] public section
+--- baseline/WorkbookAudit.lean
++++ ported/WorkbookAudit.lean
+@@ -1,7 +1,23 @@
+-import Bruck
+-import AxiomAudit
++module
++
++import all Bruck
++import all Bruck.Perm
++import all Bruck.Loop
++import all Bruck.Structure
++import all Bruck.Generic
++import all Bruck.Displacement
++import all Bruck.Calculus
++import all Bruck.Endomorphism
++import all Bruck.Center
++import all Bruck.Main
++import all Bruck.Contract
++import all Bruck.Equational
++import all Bruck.Model8
++meta import AxiomAudit
++
+ 
+ -- Fail the build on every unapproved transitive axiom, not just a changed log.
++-- Import implementation constants, not proof-erased public module interfaces.
+ #audit_bruck_axioms
+ 
+ -- Generated names: Lean, not the source indexer, checks their existence.

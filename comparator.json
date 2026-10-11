@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Bruck.Loop.bruck_aim_class_at_most_two",
+    "Bruck.Loop.bruck_central_left_inner_class_at_most_two",
+    "Bruck.Loop.project_eq_one_iff",
+    "Bruck.Loop.project_surjective",
+    "Bruck.Loop.lip",
+    "Bruck.Loop.lip'",
+    "Bruck.Loop.centerRel_refl",
+    "Bruck.Loop.centerRel_symm",
+    "Bruck.Loop.centerRel_trans",
+    "Bruck.Loop.centerRel_mul",
+    "Bruck.Loop.centerRel_inv"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ]
+}

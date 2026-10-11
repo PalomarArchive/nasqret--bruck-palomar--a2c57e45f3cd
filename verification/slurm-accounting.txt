@@ -1,0 +1,5 @@
+JobID|JobName|State|ExitCode|Elapsed|AllocCPUS|MaxRSS|NodeList
+284692|bruck-palomar|COMPLETED|0:0|00:00:28|2||c5n1
+284692.batch|batch|COMPLETED|0:0|00:00:28|2|6952K|c5n1
+284692.extern|extern|COMPLETED|0:0|00:00:28|2||c5n1
+284692.0|python3|COMPLETED|0:0|00:00:28|2|555160K|c5n1

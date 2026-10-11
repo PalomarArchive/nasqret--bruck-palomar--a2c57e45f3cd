@@ -1,0 +1,132 @@
+Resolving dependencies
+Building Challenge
+⚠ [2/3] Replayed Challenge
+warning: Challenge.lean:66:8: declaration uses `sorry`
+warning: Challenge.lean:68:8: declaration uses `sorry`
+warning: Challenge.lean:106:8: declaration uses `sorry`
+warning: Challenge.lean:108:8: declaration uses `sorry`
+warning: Challenge.lean:110:8: declaration uses `sorry`
+warning: Challenge.lean:121:8: declaration uses `sorry`
+warning: Challenge.lean:124:8: declaration uses `sorry`
+warning: Challenge.lean:149:8: declaration uses `sorry`
+warning: Challenge.lean:154:8: declaration uses `sorry`
+warning: Challenge.lean:159:8: declaration uses `sorry`
+warning: Challenge.lean:162:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Bruck.Loop.bruck_aim_class_at_most_two, Bruck.Loop.bruck_central_left_inner_class_at_most_two, Bruck.Loop.project_eq_one_iff, Bruck.Loop.project_surjective, Bruck.Loop.lip, Bruck.Loop.lip', Bruck.Loop.centerRel_refl, Bruck.Loop.centerRel_symm, Bruck.Loop.centerRel_trans, Bruck.Loop.centerRel_mul, Bruck.Loop.centerRel_inv, propext, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+ℹ [10/16] Replayed Bruck.Main
+info: Bruck/Main.lean:72:0: 'Bruck.Loop.bruck_aim_class_at_most_two' depends on axioms: [propext, Quot.sound]
+info: Bruck/Main.lean:73:0: 'Bruck.Loop.project_eq_one_iff' depends on axioms: [propext, Quot.sound]
+info: Bruck/Main.lean:74:0: 'Bruck.Loop.displacement_square_zero' depends on axioms: [propext, Quot.sound]
+info: Bruck/Main.lean:75:0: theorem Bruck.Loop.bruck_aim_class_at_most_two.{u} : ∀ {Q : Type u} [inst : Bruck.Loop Q],
+  Bruck.Loop.AIM → Bruck.Loop.NilpotencyClassAtMostTwo Q :=
+fun {Q} [Bruck.Loop Q] haim =>
+  Bruck.Loop.bruck_central_left_inner_class_at_most_two (Bruck.Loop.AIM.centralLeftInner haim)
+info: Bruck/Main.lean:77:0: 'Bruck.Loop.bruck_central_left_inner_class_at_most_two' depends on axioms: [propext, Quot.sound]
+info: Bruck/Main.lean:78:0: theorem Bruck.Loop.bruck_central_left_inner_class_at_most_two.{u} : ∀ {Q : Type u} [inst : Bruck.Loop Q],
+  Bruck.Loop.CentralLeftInner → Bruck.Loop.NilpotencyClassAtMostTwo Q :=
+fun {Q} [Bruck.Loop Q] hc =>
+  { assoc := Bruck.Loop.CenterQuotient.assoc_of_central_left_inner hc,
+    commutative := Bruck.Loop.CenterQuotient.commutative_of_central_left_inner hc,
+    one_mul := Bruck.Loop.CenterQuotient.one_mul, mul_one := Bruck.Loop.CenterQuotient.mul_one,
+    inv_mul := Bruck.Loop.CenterQuotient.inv_mul, mul_inv := Bruck.Loop.CenterQuotient.mul_inv }
+⚠ [11/16] Replayed Bruck.Contract
+warning: Bruck/Contract.lean:10:0: Definition `Bruck.Loop.ofEquations` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+info: Bruck/Contract.lean:49:0: 'Bruck.Loop.exact_contract' depends on axioms: [propext, Quot.sound]
+info: Bruck/Contract.lean:50:0: theorem Bruck.Loop.exact_contract.{u} : ∀ {Q : Type u} [inst : Loop Q],
+  (∀ (p q : Perm Q), InMlt p → p.toFun 1 = 1 → InMlt q → q.toFun 1 = 1 → p * q = q * p) →
+    AbelianGroupLaws (CenterQuotient Q) :=
+fun {Q} [Loop Q] h => bruck_aim_class_at_most_two fun p q hp hq => h p q hp.left hp.right hq.left hq.right
+info: Bruck/Contract.lean:51:0: class Bruck.Loop.{u} (Q : Type u) : Type u
+number of parameters: 1
+parents:
+  Bruck.Loop.toMul : Mul Q
+  Bruck.Loop.toOne : One Q
+  Bruck.Loop.toInv : Inv Q
+fields:
+  Mul.mul : Q → Q → Q
+  One.one : Q
+  Inv.inv : Q → Q
+  Bruck.Loop.rd : Q → Q → Q
+  Bruck.Loop.one_mul : ∀ (x : Q), 1 * x = x
+  Bruck.Loop.mul_one : ∀ (x : Q), x * 1 = x
+  Bruck.Loop.mul_inv : ∀ (x : Q), x * x⁻¹ = 1
+  Bruck.Loop.inv_mul : ∀ (x : Q), x⁻¹ * x = 1
+  Bruck.Loop.left_cancel : ∀ {x y z : Q}, x * y = x * z → y = z
+  Bruck.Loop.right_cancel : ∀ {x y z : Q}, y * x = z * x → y = z
+  Bruck.Loop.rd_mul : ∀ (x y : Q), rd (x * y) y = x
+  Bruck.Loop.mul_rd : ∀ (x y : Q), rd x y * y = x
+  Bruck.Loop.bol : ∀ (x y z : Q), x * (y * (x * z)) = x * (y * x) * z
+  Bruck.Loop.aip : ∀ (x y : Q), (x * y)⁻¹ = x⁻¹ * y⁻¹
+constructor:
+  Bruck.Loop.mk.{u} {Q : Type u} [toMul : Mul Q] [toOne : One Q] [toInv : Inv Q] (rd : Q → Q → Q)
+    (one_mul : ∀ (x : Q), 1 * x = x) (mul_one : ∀ (x : Q), x * 1 = x) (mul_inv : ∀ (x : Q), x * x⁻¹ = 1)
+    (inv_mul : ∀ (x : Q), x⁻¹ * x = 1) (left_cancel : ∀ {x y z : Q}, x * y = x * z → y = z)
+    (right_cancel : ∀ {x y z : Q}, y * x = z * x → y = z) (rd_mul : ∀ (x y : Q), rd (x * y) y = x)
+    (mul_rd : ∀ (x y : Q), rd x y * y = x) (bol : ∀ (x y z : Q), x * (y * (x * z)) = x * (y * x) * z)
+    (aip : ∀ (x y : Q), (x * y)⁻¹ = x⁻¹ * y⁻¹) : Loop Q
+field notation resolution order:
+  Bruck.Loop, Mul, One, Inv
+info: Bruck/Contract.lean:52:0: @[expose] def Bruck.Loop.AIM.{u} : {Q : Type u} → [Loop Q] → Prop :=
+fun {Q} [Loop Q] => ∀ (p q : Perm Q), Inner p → Inner q → p.Commute q
+info: Bruck/Contract.lean:53:0: inductive Bruck.Loop.InMlt.{u} : {Q : Type u} → [Loop Q] → Perm Q → Prop
+number of parameters: 2
+constructors:
+Bruck.Loop.InMlt.one : ∀ {Q : Type u} [inst : Loop Q], InMlt 1
+Bruck.Loop.InMlt.left : ∀ {Q : Type u} [inst : Loop Q] (x : Q), InMlt (L x)
+Bruck.Loop.InMlt.right : ∀ {Q : Type u} [inst : Loop Q] (x : Q), InMlt (R x)
+Bruck.Loop.InMlt.mul : ∀ {Q : Type u} [inst : Loop Q] {p q : Perm Q}, InMlt p → InMlt q → InMlt (p * q)
+Bruck.Loop.InMlt.inv : ∀ {Q : Type u} [inst : Loop Q] {p : Perm Q}, InMlt p → InMlt p⁻¹
+info: Bruck/Contract.lean:54:0: structure Bruck.Loop.Central.{u} {Q : Type u} [Loop Q] (c : Q) : Prop
+number of parameters: 3
+fields:
+  Bruck.Loop.Central.commutes : ∀ (x : Q), c * x = x * c
+  Bruck.Loop.Central.left : ∀ (x y : Q), c * x * y = c * (x * y)
+  Bruck.Loop.Central.middle : ∀ (x y : Q), x * c * y = x * (c * y)
+  Bruck.Loop.Central.right : ∀ (x y : Q), x * y * c = x * (y * c)
+constructor:
+  Bruck.Loop.Central.mk.{u} {Q : Type u} [Loop Q] {c : Q} (commutes : ∀ (x : Q), c * x = x * c)
+    (left : ∀ (x y : Q), c * x * y = c * (x * y)) (middle : ∀ (x y : Q), x * c * y = x * (c * y))
+    (right : ∀ (x y : Q), x * y * c = x * (y * c)) : Central c
+info: Bruck/Contract.lean:55:0: @[expose] def Bruck.Loop.NilpotencyClassAtMostTwo.{u} : (Q : Type u) → [Loop Q] → Prop :=
+fun Q [Loop Q] => AbelianGroupLaws (CenterQuotient Q)
+info: Bruck/Contract.lean:56:0: @[expose] def Bruck.Loop.ofEquations.{u} : {Q : Type u} →
+  (mul : Q → Q → Q) →
+    (one : Q) →
+      (inv : Q → Q) →
+        (rd : Q → Q → Q) →
+          (∀ (x : Q), mul one x = x) →
+            (∀ (x : Q), mul x one = x) →
+              (∀ (x : Q), mul x (inv x) = one) →
+                (∀ (x : Q), mul (inv x) x = one) →
+                  (∀ (x y : Q), inv (mul x y) = mul (inv x) (inv y)) →
+                    (∀ (x y : Q), mul (inv x) (mul x y) = y) →
+                      (∀ (x y : Q), rd (mul x y) y = x) →
+                        (∀ (x y : Q), mul (rd x y) y = x) →
+                          (∀ (x y z : Q), mul x (mul y (mul x z)) = mul (mul x (mul y x)) z) → Loop Q :=
+fun {Q} mul one inv rd h1 h2 h3 h4 h5 h6 h7 h8 h9 =>
+  { mul := mul, one := one, inv := inv, rd := rd, one_mul := h1, mul_one := h2, mul_inv := h3, inv_mul := h4,
+    left_cancel := ⋯, right_cancel := ⋯, rd_mul := h7, mul_rd := h8, bol := h9, aip := h5 }
+ℹ [12/16] Replayed Bruck.Model8
+info: Bruck/Model8.lean:281:0: 'Bruck.Model8.modelLoop' depends on axioms: [propext]
+info: Bruck/Model8.lean:282:0: 'Bruck.Model8.model8_aim' depends on axioms: [propext, Quot.sound]
+info: Bruck/Model8.lean:283:0: 'Bruck.Model8.model8_class_at_most_two' depends on axioms: [propext, Quot.sound]
+info: Bruck/Model8.lean:284:0: 'Bruck.Model8.global_rip_fails' depends on axioms: [propext]
+info: Bruck/Model8.lean:285:0: 'Bruck.Model8.twistOne_inner' depends on axioms: [propext]
+info: Bruck/Model8.lean:286:0: 'Bruck.Model8.twistOne_not_auto' depends on axioms: [propext]
+ℹ [13/16] Replayed Bruck.Equational
+info: Bruck/Equational.lean:35:0: 'Bruck.Loop.original_waldmeister_target' depends on axioms: [propext, Quot.sound]
+info: Bruck/Equational.lean:36:0: 'Bruck.Loop.associator_central' depends on axioms: [propext, Quot.sound]
+info: Bruck/Equational.lean:37:0: 'Bruck.Loop.loopCommutator_central' depends on axioms: [propext, Quot.sound]
+Build completed successfully (16 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Bruck.Loop.bruck_aim_class_at_most_two, Bruck.Loop.bruck_central_left_inner_class_at_most_two, Bruck.Loop.project_eq_one_iff, Bruck.Loop.project_surjective, Bruck.Loop.lip, Bruck.Loop.lip', Bruck.Loop.centerRel_refl, Bruck.Loop.centerRel_symm, Bruck.Loop.centerRel_trans, Bruck.Loop.centerRel_mul, Bruck.Loop.centerRel_inv, propext, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running con-ron kernel on solution
+con-ron: accepted 646 declarations (--verified)
+con-ron kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

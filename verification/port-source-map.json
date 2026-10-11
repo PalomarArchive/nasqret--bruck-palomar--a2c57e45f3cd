@@ -1,0 +1,67 @@
+{
+  "baseline_commit": "d3c3bde0c062f49a3560eb1e7e5595af79417cb3",
+  "baseline": "labyrinth/formal/bruck-audited",
+  "ported": "project",
+  "files": {
+    "AxiomAudit.lean": {
+      "baseline_sha256": "9153e0d64cfb4c22357a988f74abe8704a5b10c7da1e1367bfe0edf5e1799e80",
+      "ported_sha256": "a0cf6c0b100fb6f9cefdbdab9ba07dbcaa939ab758223af1712fc2df1d234852"
+    },
+    "Bruck/Calculus.lean": {
+      "baseline_sha256": "c5f08980e19ede22808f902b79ed143a4dd398af957a14ba013134faa49b909c",
+      "ported_sha256": "7288113ad96d87066123a0ca57afa3e98adb668387a7b2a784bf3debbaed8dd5"
+    },
+    "Bruck/Center.lean": {
+      "baseline_sha256": "cddff26b4235a7b48171554ee9efc168f275a9ff22513bbc0b8423622bb05178",
+      "ported_sha256": "15d7d52f1a4896b54725d84618b3fae4b05ed7ff8a04e87c195f97f0aa679adc"
+    },
+    "Bruck/Contract.lean": {
+      "baseline_sha256": "15b441cfb9689aee7bf95934d6cdf88aae902cf841cbf40e87aadfc2a347ff76",
+      "ported_sha256": "9abfa2df90a3744d3ed128a8b99c04daa4cead9cbc6a56f2308c22296cbdccd7"
+    },
+    "Bruck/Displacement.lean": {
+      "baseline_sha256": "d8895a62304ec55b19ad0ce8ab268ed80c03c96ffd7cb5c5322bcb87dfd833c3",
+      "ported_sha256": "3001af321f21ea5ba0103297bc9159425f2043a3c35b2887c800b76cf713fc56"
+    },
+    "Bruck/Endomorphism.lean": {
+      "baseline_sha256": "2bda3f1abc433b1f152b1a00ce68fbe9e0b41c49645dcdde09130635c0a85e94",
+      "ported_sha256": "3ce963561cf2bc1aae893a6a9d578c696752ec6d899307a45819744b86bcf7b5"
+    },
+    "Bruck/Equational.lean": {
+      "baseline_sha256": "e9cc13f94ce80f94694261e5f2920708af6a9a6195ebf9e7c0c03739c2efadc8",
+      "ported_sha256": "351ebe8b3a1ae702b67537c82c95f009a232ae1b34f10317c539c0b2d17bfe7b"
+    },
+    "Bruck/Generic.lean": {
+      "baseline_sha256": "be4732656ca841093d9e5f15cf5dcc6ae30ab02fb84b23896b62c4f777fc6299",
+      "ported_sha256": "76f5cc973e20e8c28716e0d6228f67fcb5afa9b768b26f97ee80e0f8c7c0c2a9"
+    },
+    "Bruck/Loop.lean": {
+      "baseline_sha256": "2053209b572222fa19a6962fc205f52e26ce6202cd1c427c1fd2e05b75e11833",
+      "ported_sha256": "044212b5e3178c98e40774debc0d76015445be4b0a3c404d2fca376b845c6fc1"
+    },
+    "Bruck/Main.lean": {
+      "baseline_sha256": "5984654b914b1a3f1bfa71c5ca9cb974322b20635901c5b19c0d9b05b6bbfe90",
+      "ported_sha256": "af5ddbaef5f6e12aee0f1b31f5e7144238db4445e87656c4afc1c4efe639d35b"
+    },
+    "Bruck/Model8.lean": {
+      "baseline_sha256": "e5ab8b8a39d9a13b5175deba05a0c758dee7ad953865a25d6b9ca99a7bffd92a",
+      "ported_sha256": "3721097712f1c59513daa7a0c6b5242b33b62a12138b896f141b3b36824adae9"
+    },
+    "Bruck/Perm.lean": {
+      "baseline_sha256": "04d7a3058fd58495247e3670a315a9fa57418732e1fd589d307f31409ef9e425",
+      "ported_sha256": "f4856bf72b56c9ffe5f1958af1d8109c29d3bec1cddcc0f6224eed667ce5ff46"
+    },
+    "Bruck/Structure.lean": {
+      "baseline_sha256": "d0a376340184251acc7ba4bae3ea431f1b8c49aeb19518bf6e63459d0681beda",
+      "ported_sha256": "2195c147f1f3563f4654822b5465f58140757a30ec8c38aaa32f733c6e592111"
+    },
+    "Bruck.lean": {
+      "baseline_sha256": "6e9fcf6a0b5c5d4abce91481764498aaf4fa9277211403d8ee2fa61771164201",
+      "ported_sha256": "3faacdb7c2e160967b8edcdd5523aabd569eecdeb1d50135162348dd215003ec"
+    },
+    "WorkbookAudit.lean": {
+      "baseline_sha256": "c0d9de9f589e7f2cc6c91b77613ffb84ec655fa2b656b9375514928686b40fd7",
+      "ported_sha256": "c6cc049953b5beed30e9e016131f2aede24b5f5970c531715bbbb099c8f82c9a"
+    }
+  }
+}

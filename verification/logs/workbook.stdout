@@ -1,0 +1,211 @@
+Axiom allowlist passed for 302 Bruck declarations: propext, Quot.sound
+Bruck.Loop.Auto.conj_L.{u} {Q : Type u} [Bruck.Loop Q] {p : Bruck.Perm Q} (hp : Bruck.Loop.Auto p) (x : Q) :
+  p.conj (Bruck.Loop.L x) = Bruck.Loop.L (p.toFun x)
+Bruck.Loop.Auto.conj_R.{u} {Q : Type u} [Bruck.Loop Q] {p : Bruck.Perm Q} (hp : Bruck.Loop.Auto p) (x : Q) :
+  p.conj (Bruck.Loop.R x) = Bruck.Loop.R (p.toFun x)
+Bruck.Loop.Auto.disp_commute.{u} {Q : Type u} [Bruck.Loop Q] {alpha : Bruck.Perm Q} (ha : Bruck.Loop.Auto alpha)
+  (x : Q) : alpha.toFun (Bruck.Loop.disp alpha x) = Bruck.Loop.disp alpha (alpha.toFun x)
+Bruck.Loop.Auto.of_left_normalizer.{u} {Q : Type u} [Bruck.Loop Q] {p : Bruck.Perm Q} (hp : p.toFun 1 = 1)
+  (hn : ∀ (x : Q), ∃ t, p * Bruck.Loop.L x * p⁻¹ = Bruck.Loop.L t) : Bruck.Loop.Auto p
+Bruck.Loop.CenterQuotient.{u} (Q : Type u) [Bruck.Loop Q] : Type u
+Bruck.Loop.CenterQuotient.assoc.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM)
+  (a b c : Bruck.Loop.CenterQuotient Q) : a * b * c = a * (b * c)
+Bruck.Loop.CenterQuotient.commutative.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM)
+  (a b : Bruck.Loop.CenterQuotient Q) : a * b = b * a
+Bruck.Loop.CenterQuotient.inv_mul.{u} {Q : Type u} [Bruck.Loop Q] (a : Bruck.Loop.CenterQuotient Q) : a⁻¹ * a = 1
+Bruck.Loop.CenterQuotient.mul_inv.{u} {Q : Type u} [Bruck.Loop Q] (a : Bruck.Loop.CenterQuotient Q) : a * a⁻¹ = 1
+Bruck.Loop.CenterQuotient.mul_one.{u} {Q : Type u} [Bruck.Loop Q] (a : Bruck.Loop.CenterQuotient Q) : a * 1 = a
+Bruck.Loop.CenterQuotient.one_mul.{u} {Q : Type u} [Bruck.Loop Q] (a : Bruck.Loop.CenterQuotient Q) : 1 * a = a
+Bruck.Loop.CenterRel.{u} {Q : Type u} [Bruck.Loop Q] (x y : Q) : Prop
+Bruck.Loop.Central.L_mul.{u} {Q : Type u} [Bruck.Loop Q] {c : Q} (hc : Bruck.Loop.Central c) (x : Q) :
+  Bruck.Loop.L (c * x) = Bruck.Loop.L c * Bruck.Loop.L x
+Bruck.Loop.Central.inv.{u} {Q : Type u} [Bruck.Loop Q] {c : Q} (hc : Bruck.Loop.Central c) : Bruck.Loop.Central c⁻¹
+Bruck.Loop.Central.mul.{u} {Q : Type u} [Bruck.Loop Q] {c d : Q} (hc : Bruck.Loop.Central c)
+  (hd : Bruck.Loop.Central d) : Bruck.Loop.Central (c * d)
+Bruck.Loop.Central.one.{u} {Q : Type u} [Bruck.Loop Q] : Bruck.Loop.Central 1
+Bruck.Loop.Central.translation_commute.{u} {Q : Type u} [Bruck.Loop Q] {c : Q} (hc : Bruck.Loop.Central c) (y : Q) :
+  (Bruck.Loop.L c).Commute (Bruck.Loop.L y) ∧ (Bruck.Loop.L c).Commute (Bruck.Loop.R y)
+Bruck.Loop.Endo.map_inv.{u} {Q : Type u} [Bruck.Loop Q] {f : Q → Q} (hf : Bruck.Loop.Endo f) (x : Q) : f x⁻¹ = (f x)⁻¹
+Bruck.Loop.Endo.map_lam.{u} {Q : Type u} [Bruck.Loop Q] {f : Q → Q} (hf : Bruck.Loop.Endo f) (u v z : Q) :
+  f ((Bruck.Loop.lam u v).toFun z) = (Bruck.Loop.lam (f u) (f v)).toFun (f z)
+Bruck.Loop.Endo.map_one.{u} {Q : Type u} [Bruck.Loop Q] {f : Q → Q} (hf : Bruck.Loop.Endo f) : f 1 = 1
+Bruck.Loop.L_bol.{u} {Q : Type u} [Bruck.Loop Q] (x y : Q) :
+  Bruck.Loop.L x * Bruck.Loop.L y * Bruck.Loop.L x = Bruck.Loop.L (x * (y * x))
+Bruck.Loop.L_inv.{u} {Q : Type u} [Bruck.Loop Q] (x : Q) : Bruck.Loop.L x⁻¹ = (Bruck.Loop.L x)⁻¹
+Bruck.Loop.L_square.{u} {Q : Type u} [Bruck.Loop Q] (x : Q) : Bruck.Loop.L (x * x) = Bruck.Loop.L x * Bruck.Loop.L x
+Bruck.Loop.associator_central.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM) (x y z : Q) :
+  Bruck.Loop.Central (Bruck.Loop.associator x y z)
+Bruck.Loop.bruck_aim_class_at_most_two.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM) :
+  Bruck.Loop.NilpotencyClassAtMostTwo Q
+Bruck.Loop.bruck_square.{u} {Q : Type u} [Bruck.Loop Q] (u v : Q) : u * (v * v * u) = u * v * (u * v)
+Bruck.Loop.centerRel_inv.{u} {Q : Type u} [Bruck.Loop Q] {x y : Q} (h : Bruck.Loop.CenterRel x y) :
+  Bruck.Loop.CenterRel x⁻¹ y⁻¹
+Bruck.Loop.centerRel_mul.{u} {Q : Type u} [Bruck.Loop Q] {x x' y y' : Q} (hx : Bruck.Loop.CenterRel x x')
+  (hy : Bruck.Loop.CenterRel y y') : Bruck.Loop.CenterRel (x * y) (x' * y')
+Bruck.Loop.centerRel_refl.{u} {Q : Type u} [Bruck.Loop Q] (x : Q) : Bruck.Loop.CenterRel x x
+Bruck.Loop.centerRel_symm.{u} {Q : Type u} [Bruck.Loop Q] {x y : Q} (h : Bruck.Loop.CenterRel x y) :
+  Bruck.Loop.CenterRel y x
+Bruck.Loop.centerRel_trans.{u} {Q : Type u} [Bruck.Loop Q] {x y z : Q} (hxy : Bruck.Loop.CenterRel x y)
+  (hyz : Bruck.Loop.CenterRel y z) : Bruck.Loop.CenterRel x z
+Bruck.Loop.centerSetoid.{u} (Q : Type u) [Bruck.Loop Q] : Setoid Q
+Bruck.Loop.central_of_commutant_left.{u} {Q : Type u} [Bruck.Loop Q] {c : Q} (hc : Bruck.Loop.InCommutant c)
+  (hl : ∀ (x y : Q), c * x * y = c * (x * y)) : Bruck.Loop.Central c
+Bruck.Loop.central_of_translation_commute.{u} {Q : Type u} [Bruck.Loop Q] {c : Q}
+  (h : ∀ (y : Q), (Bruck.Loop.L c).Commute (Bruck.Loop.L y) ∧ (Bruck.Loop.L c).Commute (Bruck.Loop.R y)) :
+  Bruck.Loop.Central c
+Bruck.Loop.cocycle_rigidity.{u} {Q : Type u} [Bruck.Loop Q] {f : Q → Q} (hf : Bruck.Loop.Endo f)
+  (hc : ∀ (x : Q), Bruck.Loop.InCommutant (f x)) (hr : Bruck.Loop.RightCocycle f) (x y : Q) (hy : f (f y) = 1) :
+  (∀ (z : Q), f (x * y) * z = f x * (f y * z)) ∧ ∀ (z : Q), f x * (z * y) = f x * z * y
+Bruck.Loop.common_displacement.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM) {alpha : Bruck.Perm Q}
+  (ha : Bruck.Loop.InnerAuto alpha) (x : Q) :
+  Bruck.Loop.D alpha x = Bruck.Loop.L (Bruck.Loop.disp alpha x) ∧
+    Bruck.Loop.D alpha x = Bruck.Loop.R (alpha.toFun x) * (Bruck.Loop.R x)⁻¹
+Bruck.Loop.commutant_right_alt.{u} {Q : Type u} [Bruck.Loop Q] {a b : Q} (hb : Bruck.Loop.InCommutant b) :
+  a * b * b = a * (b * b)
+Bruck.Loop.commutant_right_product_apply.{u} {Q : Type u} [Bruck.Loop Q] {a b : Q} (ha : Bruck.Loop.InCommutant a)
+  (hab : ∀ (z : Q), z * a * b = z * b * a) (x : Q) : x * (a * b) = x * a * b
+Bruck.Loop.disp_mul.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM) {alpha : Bruck.Perm Q}
+  (ha : Bruck.Loop.InnerAuto alpha) (x y : Q) :
+  Bruck.Loop.disp alpha (x * y) = Bruck.Loop.disp alpha x * Bruck.Loop.disp alpha y
+Bruck.Loop.disp_right_cocycle.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM) {alpha : Bruck.Perm Q}
+  (ha : Bruck.Loop.InnerAuto alpha) : Bruck.Loop.RightCocycle (Bruck.Loop.disp alpha)
+Bruck.Loop.disp_unreversed_cocycle.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM) {alpha : Bruck.Perm Q}
+  (ha : Bruck.Loop.InnerAuto alpha) : Bruck.Loop.UnreversedCocycle (Bruck.Loop.disp alpha)
+Bruck.Loop.displacement_commutant.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM) {alpha : Bruck.Perm Q}
+  (ha : Bruck.Loop.InnerAuto alpha) (x : Q) : Bruck.Loop.InCommutant (Bruck.Loop.disp alpha x)
+Bruck.Loop.displacement_square_zero.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM) (u v z : Q) :
+  Bruck.Loop.disp (Bruck.Loop.lam u v) (Bruck.Loop.disp (Bruck.Loop.lam u v) z) = 1
+Bruck.Loop.exact_contract.{u} {Q : Type u} [Bruck.Loop Q]
+  (h :
+    ∀ (p q : Bruck.Perm Q), Bruck.Loop.InMlt p → p.toFun 1 = 1 → Bruck.Loop.InMlt q → q.toFun 1 = 1 → p * q = q * p) :
+  Bruck.Loop.AbelianGroupLaws (Bruck.Loop.CenterQuotient Q)
+Bruck.Loop.generator_disp_central.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM) (u v x : Q) :
+  Bruck.Loop.Central (Bruck.Loop.disp (Bruck.Loop.lam u v) x)
+Bruck.Loop.generator_fixes_displacement.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM) (u v z : Q) :
+  (Bruck.Loop.lam u v).toFun (Bruck.Loop.disp (Bruck.Loop.lam u v) z) = Bruck.Loop.disp (Bruck.Loop.lam u v) z
+Bruck.Loop.gyrocomm.{u} {Q : Type u} [Bruck.Loop Q] (u v : Q) : (Bruck.Loop.lam u v).toFun (v * u) = u * v
+Bruck.Loop.inner_displacement_L.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM) {h : Bruck.Perm Q}
+  (hh : Bruck.Loop.Inner h) (x : Q) : Bruck.Loop.L (h.toFun x * x⁻¹) = Bruck.Loop.L (h.toFun x) * (Bruck.Loop.L x)⁻¹
+Bruck.Loop.inner_fixed_transport.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM) {p q : Bruck.Perm Q}
+  (hp : Bruck.Loop.Inner p) (hq : Bruck.Loop.Inner q) {x : Q} (hx : q.toFun x = x) : q.toFun (p.toFun x) = p.toFun x
+Bruck.Loop.inv_inv.{u} {Q : Type u} [Bruck.Loop Q] (x : Q) : x⁻¹⁻¹ = x
+Bruck.Loop.lam_auto.{u} {Q : Type u} [Bruck.Loop Q] (u v : Q) : Bruck.Loop.Auto (Bruck.Loop.lam u v)
+Bruck.Loop.lam_inner.{u} {Q : Type u} [Bruck.Loop Q] (x y : Q) : Bruck.Loop.Inner (Bruck.Loop.lam x y)
+Bruck.Loop.lam_inverse_word.{u} {Q : Type u} [Bruck.Loop Q] (u v : Q) :
+  (Bruck.Loop.lam u v)⁻¹ = Bruck.Loop.L v * Bruck.Loop.L u * (Bruck.Loop.L (u * v))⁻¹
+Bruck.Loop.left_alt.{u} {Q : Type u} [Bruck.Loop Q] (x z : Q) : x * x * z = x * (x * z)
+Bruck.Loop.lip.{u} {Q : Type u} [Bruck.Loop Q] (x z : Q) : x⁻¹ * (x * z) = z
+Bruck.Loop.lip'.{u} {Q : Type u} [Bruck.Loop Q] (x z : Q) : x * (x⁻¹ * z) = z
+Bruck.Loop.loopCommutator_central.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM) (x y : Q) :
+  Bruck.Loop.Central (Bruck.Loop.loopCommutator x y)
+Bruck.Loop.original_waldmeister_target.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM) (a b c d e : Q) :
+  Bruck.Loop.associator (Bruck.Loop.associator a b c) d e = 1
+Bruck.Loop.project.{u} {Q : Type u} [Bruck.Loop Q] (x : Q) : Bruck.Loop.CenterQuotient Q
+Bruck.Loop.project_eq_one_iff.{u} {Q : Type u} [Bruck.Loop Q] (x : Q) : Bruck.Loop.project x = 1 ↔ Bruck.Loop.Central x
+Bruck.Loop.project_lam.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM) (x y z : Q) :
+  Bruck.Loop.project ((Bruck.Loop.lam x y).toFun z) = Bruck.Loop.project z
+Bruck.Loop.project_surjective.{u} {Q : Type u} [Bruck.Loop Q] (a : Bruck.Loop.CenterQuotient Q) :
+  ∃ x, Bruck.Loop.project x = a
+Bruck.Loop.recover.{u} {Q : Type u} [Bruck.Loop Q] (haim : Bruck.Loop.AIM) {alpha : Bruck.Perm Q}
+  (ha : Bruck.Loop.InnerAuto alpha) (x : Q) : alpha.toFun x = Bruck.Loop.disp alpha x * x
+Bruck.Loop.translation_square.{u} {Q : Type u} [Bruck.Loop Q] (u v : Q) :
+  Bruck.Loop.L (u * v) * Bruck.Loop.L (u * v) = Bruck.Loop.L u * Bruck.Loop.L v * Bruck.Loop.L v * Bruck.Loop.L u
+Bruck.Loop.unreversed_cocycle_calculus.{u} {Q : Type u} [Bruck.Loop Q] {f : Q → Q}
+  (hr : Bruck.Loop.UnreversedCocycle f) : (∀ (x : Q), Bruck.Loop.InCommutant (f x)) ∧ Bruck.Loop.Endo f
+Bruck.Perm.factor_cocycle.{u} {Q : Type u} {alpha p q r k : Bruck.Perm Q} (hf : p * q = r * k) (hk : alpha.Commute k) :
+  alpha.conj r * r⁻¹ = alpha.conj p * p⁻¹ * p * (alpha.conj q * q⁻¹) * p⁻¹
+class Bruck.Loop.{u} (Q : Type u) : Type u
+number of parameters: 1
+parents:
+  Bruck.Loop.toMul : Mul Q
+  Bruck.Loop.toOne : One Q
+  Bruck.Loop.toInv : Inv Q
+fields:
+  Mul.mul : Q → Q → Q
+  One.one : Q
+  Inv.inv : Q → Q
+  Bruck.Loop.rd : Q → Q → Q
+  Bruck.Loop.one_mul : ∀ (x : Q), 1 * x = x
+  Bruck.Loop.mul_one : ∀ (x : Q), x * 1 = x
+  Bruck.Loop.mul_inv : ∀ (x : Q), x * x⁻¹ = 1
+  Bruck.Loop.inv_mul : ∀ (x : Q), x⁻¹ * x = 1
+  Bruck.Loop.left_cancel : ∀ {x y z : Q}, x * y = x * z → y = z
+  Bruck.Loop.right_cancel : ∀ {x y z : Q}, y * x = z * x → y = z
+  Bruck.Loop.rd_mul : ∀ (x y : Q), Bruck.Loop.rd (x * y) y = x
+  Bruck.Loop.mul_rd : ∀ (x y : Q), Bruck.Loop.rd x y * y = x
+  Bruck.Loop.bol : ∀ (x y z : Q), x * (y * (x * z)) = x * (y * x) * z
+  Bruck.Loop.aip : ∀ (x y : Q), (x * y)⁻¹ = x⁻¹ * y⁻¹
+constructor:
+  Bruck.Loop.mk.{u} {Q : Type u} [toMul : Mul Q] [toOne : One Q] [toInv : Inv Q] (rd : Q → Q → Q)
+    (one_mul : ∀ (x : Q), 1 * x = x) (mul_one : ∀ (x : Q), x * 1 = x) (mul_inv : ∀ (x : Q), x * x⁻¹ = 1)
+    (inv_mul : ∀ (x : Q), x⁻¹ * x = 1) (left_cancel : ∀ {x y z : Q}, x * y = x * z → y = z)
+    (right_cancel : ∀ {x y z : Q}, y * x = z * x → y = z) (rd_mul : ∀ (x y : Q), rd (x * y) y = x)
+    (mul_rd : ∀ (x y : Q), rd x y * y = x) (bol : ∀ (x y z : Q), x * (y * (x * z)) = x * (y * x) * z)
+    (aip : ∀ (x y : Q), (x * y)⁻¹ = x⁻¹ * y⁻¹) : Bruck.Loop Q
+field notation resolution order:
+  Bruck.Loop, Mul, One, Inv
+inductive Bruck.Loop.InMlt.{u} : {Q : Type u} → [Bruck.Loop Q] → Bruck.Perm Q → Prop
+number of parameters: 2
+constructors:
+Bruck.Loop.InMlt.one : ∀ {Q : Type u} [inst : Bruck.Loop Q], Bruck.Loop.InMlt 1
+Bruck.Loop.InMlt.left : ∀ {Q : Type u} [inst : Bruck.Loop Q] (x : Q), Bruck.Loop.InMlt (Bruck.Loop.L x)
+Bruck.Loop.InMlt.right : ∀ {Q : Type u} [inst : Bruck.Loop Q] (x : Q), Bruck.Loop.InMlt (Bruck.Loop.R x)
+Bruck.Loop.InMlt.mul : ∀ {Q : Type u} [inst : Bruck.Loop Q] {p q : Bruck.Perm Q},
+  Bruck.Loop.InMlt p → Bruck.Loop.InMlt q → Bruck.Loop.InMlt (p * q)
+Bruck.Loop.InMlt.inv : ∀ {Q : Type u} [inst : Bruck.Loop Q] {p : Bruck.Perm Q},
+  Bruck.Loop.InMlt p → Bruck.Loop.InMlt p⁻¹
+def Bruck.Loop.Inner.{u} : {Q : Type u} → [Bruck.Loop Q] → Bruck.Perm Q → Prop :=
+fun {Q} [Bruck.Loop Q] p => Bruck.Loop.InMlt p ∧ p.toFun 1 = 1
+def Bruck.Loop.AIM.{u} : {Q : Type u} → [Bruck.Loop Q] → Prop :=
+fun {Q} [Bruck.Loop Q] => ∀ (p q : Bruck.Perm Q), Bruck.Loop.Inner p → Bruck.Loop.Inner q → p.Commute q
+structure Bruck.Loop.Central.{u} {Q : Type u} [Bruck.Loop Q] (c : Q) : Prop
+number of parameters: 3
+fields:
+  Bruck.Loop.Central.commutes : ∀ (x : Q), c * x = x * c
+  Bruck.Loop.Central.left : ∀ (x y : Q), c * x * y = c * (x * y)
+  Bruck.Loop.Central.middle : ∀ (x y : Q), x * c * y = x * (c * y)
+  Bruck.Loop.Central.right : ∀ (x y : Q), x * y * c = x * (y * c)
+constructor:
+  Bruck.Loop.Central.mk.{u} {Q : Type u} [Bruck.Loop Q] {c : Q} (commutes : ∀ (x : Q), c * x = x * c)
+    (left : ∀ (x y : Q), c * x * y = c * (x * y)) (middle : ∀ (x y : Q), x * c * y = x * (c * y))
+    (right : ∀ (x y : Q), x * y * c = x * (y * c)) : Bruck.Loop.Central c
+def Bruck.Loop.NilpotencyClassAtMostTwo.{u} : (Q : Type u) → [Bruck.Loop Q] → Prop :=
+fun Q [Bruck.Loop Q] => Bruck.Loop.AbelianGroupLaws (Bruck.Loop.CenterQuotient Q)
+theorem Bruck.Loop.exact_contract.{u} : ∀ {Q : Type u} [inst : Bruck.Loop Q],
+  (∀ (p q : Bruck.Perm Q), Bruck.Loop.InMlt p → p.toFun 1 = 1 → Bruck.Loop.InMlt q → q.toFun 1 = 1 → p * q = q * p) →
+    Bruck.Loop.AbelianGroupLaws (Bruck.Loop.CenterQuotient Q) :=
+fun {Q} [Bruck.Loop Q] h =>
+  Bruck.Loop.bruck_aim_class_at_most_two fun p q hp hq => h p q hp.left hp.right hq.left hq.right
+'Bruck.Loop.exact_contract' depends on axioms: [propext, Quot.sound]
+'Bruck.Loop.project_eq_one_iff' depends on axioms: [propext, Quot.sound]
+'Bruck.Loop.generator_fixes_displacement' depends on axioms: [propext, Quot.sound]
+'Bruck.Loop.unreversed_cocycle_calculus' does not depend on any axioms
+'Bruck.Loop.original_waldmeister_target' depends on axioms: [propext, Quot.sound]
+Bruck.cocycle_calculus.{u} {Q : Type u} [Mul Q] [One Q] [Inv Q] (one_mul : ∀ (x : Q), 1 * x = x)
+  (mul_one : ∀ (x : Q), x * 1 = x) (mul_inv : ∀ (x : Q), x * x⁻¹ = 1) (inv_mul : ∀ (x : Q), x⁻¹ * x = 1)
+  (right_cancel : ∀ {x y z : Q}, y * x = z * x → y = z) (lip : ∀ (x y : Q), x⁻¹ * (x * y) = y)
+  (aip : ∀ (x y : Q), (x * y)⁻¹ = x⁻¹ * y⁻¹) {f : Q → Q}
+  (hr : ∀ (x y z : Q), f (x * y) * (z * y) = f y * (f x * z * y)) :
+  f 1 = 1 ∧ (∀ (x y : Q), f x * y = y * f x) ∧ ∀ (x y : Q), f (x * y) = f x * f y
+Bruck.bol_nuclei_of_commutant_left.{u} {Q : Type u} [Mul Q] (left_cancel : ∀ {x y z : Q}, x * y = x * z → y = z)
+  (bol : ∀ (x y z : Q), x * (y * (x * z)) = x * (y * x) * z) {c : Q} (hc : ∀ (x : Q), c * x = x * c)
+  (hl : ∀ (x y : Q), c * x * y = c * (x * y)) :
+  (∀ (x y : Q), x * c * y = x * (c * y)) ∧ ∀ (x y : Q), x * y * c = x * (y * c)
+def Bruck.Loop.CentralInner.{u} : {Q : Type u} → [Bruck.Loop Q] → Bruck.Perm Q → Prop :=
+fun {Q} [Bruck.Loop Q] p => Bruck.Loop.Inner p ∧ ∀ (q : Bruck.Perm Q), Bruck.Loop.Inner q → p.Commute q
+def Bruck.Loop.CentralLeftInner.{u} : {Q : Type u} → [Bruck.Loop Q] → Prop :=
+fun {Q} [Bruck.Loop Q] => ∀ (u v : Q), Bruck.Loop.CentralInner (Bruck.Loop.lam u v)
+Bruck.Loop.bruck_central_left_inner_class_at_most_two.{u} {Q : Type u} [Bruck.Loop Q]
+  (hc : Bruck.Loop.CentralLeftInner) : Bruck.Loop.NilpotencyClassAtMostTwo Q
+Bruck.Model8.model8_aim : Bruck.Loop.AIM
+Bruck.Model8.model8_class_at_most_two : Bruck.Loop.NilpotencyClassAtMostTwo (Fin 8)
+Bruck.Model8.global_rip_fails : Bruck.Model8.mul (Bruck.Model8.mul 1 3) 3 ≠ 1
+Bruck.Model8.twistOne_inner : Bruck.Loop.Inner Bruck.Model8.twistOne
+Bruck.Model8.twistOne_not_auto : ¬Bruck.Loop.Auto Bruck.Model8.twistOne
+'Bruck.cocycle_calculus' does not depend on any axioms
+'Bruck.bol_nuclei_of_commutant_left' does not depend on any axioms
+'Bruck.Loop.bruck_central_left_inner_class_at_most_two' depends on axioms: [propext, Quot.sound]
+'Bruck.Model8.model8_aim' depends on axioms: [propext, Quot.sound]
+'Bruck.Model8.model8_class_at_most_two' depends on axioms: [propext, Quot.sound]
+'Bruck.Model8.global_rip_fails' depends on axioms: [propext]
+'Bruck.Model8.twistOne_not_auto' depends on axioms: [propext]
